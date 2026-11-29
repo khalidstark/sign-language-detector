@@ -45,6 +45,14 @@ python final.py
 
 Requires a connected webcam. Press the window's close control or `q` to quit.
 
+There is also a script without a Tkinter window, `run_model.py`, which uses MediaPipe's newer Tasks API instead of Tkinter. It loads `asl_model_improved.h5` and `hand_landmarker.task` from the repo folder, draws the prediction on the camera window and quits with `q`:
+
+```bash
+python run_model.py
+```
+
+`test_downloaded_model.py` is the same loop pointed at a model file outside the repo; edit `DOWNLOADED_MODEL_PATH` at the top of the script before running it.
+
 ### Web
 
 ```bash
