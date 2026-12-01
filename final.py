@@ -86,9 +86,6 @@ def create_prediction_window():
 # إنشاء نافذة Tkinter
 window, update_prediction = create_prediction_window()
 
-# متغير لتخزين آخر حرف تم التنبؤ به
-last_predicted_letter = None
-
 while True:
     # قراءة الإطار من الكاميرا
     ret, frame = cap.read()
