@@ -144,6 +144,14 @@ async function loadWeights(model) {
     { name: 'dense_3/bias', shape: [32] }
   ];
 
+  // Refuse a truncated or wrong file instead of loading garbage weights
+  const expectedSize = weightSpecs.reduce(
+    (total, spec) => total + spec.shape.reduce((a, b) => a * b, 1), 0
+  );
+  if (weights.length !== expectedSize) {
+    throw new Error(`Unexpected model weights size (${weights.length} values, expected ${expectedSize})`);
+  }
+
   // Extract weights from buffer
   let offset = 0;
   const weightTensors = [];
