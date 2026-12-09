@@ -60,3 +60,5 @@ cd arabic-sign-language-web
 npm install
 npm run dev
 ```
+
+To build the static site into `dist/` (the folder Firebase Hosting serves), run `npm run build`; `npm run preview` serves that build locally.
