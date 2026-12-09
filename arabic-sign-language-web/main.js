@@ -416,9 +416,16 @@ function setupEventListeners() {
 
   // Switch camera button
   switchCameraBtn.addEventListener('click', async () => {
+    const previousMode = currentFacingMode;
     currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
-    await startCamera();
-    showToast(currentFacingMode === 'user' ? 'الكاميرا الأمامية' : 'الكاميرا الخلفية');
+    try {
+      await startCamera();
+      showToast(currentFacingMode === 'user' ? 'الكاميرا الأمامية' : 'الكاميرا الخلفية');
+    } catch (error) {
+      console.error('Camera switch error:', error);
+      currentFacingMode = previousMode;
+      showToast('تعذر تبديل الكاميرا');
+    }
   });
 }
 
