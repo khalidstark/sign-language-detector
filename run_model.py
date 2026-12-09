@@ -30,6 +30,8 @@ english_to_arabic = {
 
 # Class labels in model output order, built once instead of on every frame
 class_labels = list(english_to_arabic.keys())
+# Minimum confidence to accept a prediction
+CONFIDENCE_THRESHOLD = 0.90
 
 # Create hand landmarker
 base_options = python.BaseOptions(model_asset_path=MODEL_PATH)
@@ -85,7 +87,7 @@ while True:
         max_pred = np.max(pred)
         confidence = max_pred
 
-        if max_pred > 0.90:
+        if max_pred > CONFIDENCE_THRESHOLD:
             predicted_class = np.argmax(pred, axis=1)
             predicted_label = class_labels[predicted_class[0]]
             predicted_letter = english_to_arabic[predicted_label]
