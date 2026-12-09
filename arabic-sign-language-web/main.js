@@ -118,6 +118,9 @@ function buildModel() {
 // Load weights from binary file
 async function loadWeights(model) {
   const response = await fetch('/model/group1-shard1of1.bin');
+  if (!response.ok) {
+    throw new Error(`Failed to load model weights (HTTP ${response.status})`);
+  }
   const buffer = await response.arrayBuffer();
   const weights = new Float32Array(buffer);
 
