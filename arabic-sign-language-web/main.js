@@ -151,7 +151,7 @@ async function loadWeights(model) {
   for (const spec of weightSpecs) {
     const size = spec.shape.reduce((a, b) => a * b, 1);
     const data = weights.slice(offset, offset + size);
-    const tensor = tf.tensor(Array.from(data), spec.shape);
+    const tensor = tf.tensor(data, spec.shape);
     weightTensors.push(tensor);
     offset += size;
   }
