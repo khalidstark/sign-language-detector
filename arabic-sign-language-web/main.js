@@ -298,12 +298,12 @@ function predictLetter(landmarks) {
     return;
   }
 
-  // Create tensor - shape [1, 63]
-  const inputTensor = tf.tensor2d([landmarks], [1, 63]);
-
-  // Get prediction
-  const prediction = model.predict(inputTensor);
-  const probabilities = prediction.dataSync();
+  // Run the model inside tf.tidy so the input and output tensors are
+  // freed even if predict() throws
+  const probabilities = tf.tidy(() => {
+    const inputTensor = tf.tensor2d([landmarks], [1, 63]);
+    return model.predict(inputTensor).dataSync();
+  });
 
   // Find max probability and class
   let maxProb = 0;
@@ -314,10 +314,6 @@ function predictLetter(landmarks) {
       maxClass = i;
     }
   }
-
-  // Clean up tensors
-  inputTensor.dispose();
-  prediction.dispose();
 
   // Apply confidence threshold - same as Python (90%)
   if (maxProb > CONFIDENCE_THRESHOLD) {
