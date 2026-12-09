@@ -17,7 +17,7 @@ Real-time recognition of the Arabic sign language alphabet (finger spelling) fro
 
 1. **Hand tracking** — [MediaPipe Hands](https://google.github.io/mediapipe/solutions/hands) extracts 21 hand landmarks per frame from the camera feed
 2. **Classification** — the landmarks are fed into a trained Keras model (`asl_model_improved.h5`) that classifies the hand shape into one of the Arabic sign language letters
-3. **Translation** — predicted labels are mapped from their English transliteration (e.g. `jeem`, `laam`, `meem`) to the corresponding Arabic letter (ج, ل, م) and rendered on screen with Arabic-aware text rendering (Pillow)
+3. **Translation** — predicted labels are mapped from their English transliteration (e.g. `jeem`, `laam`, `meem`) to the corresponding Arabic letter (ج, ل, م) and shown on screen
 
 Two implementations are included:
 
@@ -30,7 +30,7 @@ Two implementations are included:
 |---|---|
 | Hand landmark detection | MediaPipe Hands |
 | Model | TensorFlow / Keras (`.h5`), converted to TensorFlow.js for web |
-| Desktop UI | Python, OpenCV, Tkinter, Pillow |
+| Desktop UI | Python, OpenCV, Tkinter |
 | Web UI | JavaScript, Vite, TensorFlow.js |
 | Deployment (web) | Firebase Hosting |
 
@@ -39,7 +39,7 @@ Two implementations are included:
 ### Desktop
 
 ```bash
-pip install opencv-python mediapipe tensorflow pillow numpy
+pip install opencv-python mediapipe tensorflow numpy
 python final.py
 ```
 
