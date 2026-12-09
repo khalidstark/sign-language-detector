@@ -31,6 +31,8 @@ english_to_arabic = {
 }
 # ترتيب الأصناف كما تم التدريب عليها
 class_labels = list(english_to_arabic.keys())
+# الحد الأدنى للثقة لقبول التنبؤ
+CONFIDENCE_THRESHOLD = 0.90
 
 # دالة لاستخراج معالم اليد من الإطار
 def extract_hand_landmarks(frame):
@@ -59,7 +61,7 @@ def get_predicted_letter(frame):
         
         # حساب أعلى وأقل احتمال
         max_pred = np.max(pred)
-        if max_pred > 0.90:  # إذا كانت النسبة أكبر من 90% يمكننا الثبات على التنبؤ
+        if max_pred > CONFIDENCE_THRESHOLD:  # إذا كانت النسبة أكبر من 90% يمكننا الثبات على التنبؤ
             predicted_class = np.argmax(pred, axis=1)
             predicted_label = class_labels[predicted_class[0]]
             return english_to_arabic[predicted_label], bbox, max_pred
@@ -78,7 +80,7 @@ def create_prediction_window():
     def update_prediction(new_prediction, confidence):
         label.config(
             text=f"Predicted: {new_prediction}\nConfidence: {confidence*100:.2f}%",
-            fg="green" if confidence > 0.90 else "red"
+            fg="green" if confidence > CONFIDENCE_THRESHOLD else "red"
         )
 
     return window, update_prediction
