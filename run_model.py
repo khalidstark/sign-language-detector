@@ -13,9 +13,15 @@ if not os.path.exists(MODEL_PATH):
     print("Error: hand_landmarker.task not found. Please download it first.")
     sys.exit(1)
 
+# Trained model path
+CLASSIFIER_PATH = 'asl_model_improved.h5'
+if not os.path.exists(CLASSIFIER_PATH):
+    print(f"Error: {CLASSIFIER_PATH} not found. Run this script from the repo folder.")
+    sys.exit(1)
+
 # Load the trained model
 print("Loading ASL model...")
-model = load_model('asl_model_improved.h5')
+model = load_model(CLASSIFIER_PATH)
 print("Model loaded!")
 
 # Arabic letter mapping
