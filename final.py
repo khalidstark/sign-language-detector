@@ -120,3 +120,5 @@ while True:
 # تحرير الكاميرا وإغلاق جميع النوافذ المفتوحة
 cap.release()
 cv2.destroyAllWindows()
+hands.close()
+window.destroy()
