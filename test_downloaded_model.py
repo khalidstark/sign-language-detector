@@ -16,6 +16,10 @@ if not os.path.exists(MODEL_PATH):
 # Path to the downloaded model
 DOWNLOADED_MODEL_PATH = '/Users/khalid/Downloads/asl_model_improved.h5'
 
+if not os.path.exists(DOWNLOADED_MODEL_PATH):
+    print(f"Error: {DOWNLOADED_MODEL_PATH} not found. Edit DOWNLOADED_MODEL_PATH at the top of this script.")
+    sys.exit(1)
+
 # Load the trained model
 print(f"Loading ASL model from {DOWNLOADED_MODEL_PATH}...")
 model = load_model(DOWNLOADED_MODEL_PATH)
