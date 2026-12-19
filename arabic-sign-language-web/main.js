@@ -298,8 +298,9 @@ function onResults(results) {
     // Make prediction
     predictLetter(flatLandmarks);
   } else {
-    // No hand detected
+    // No hand detected: forget the letter being held so it must be held again
     updatePrediction(null, 0);
+    resetLetterTracking();
   }
 }
 
