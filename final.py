@@ -1,3 +1,4 @@
+import os
 import sys
 import cv2 # type: ignore
 import numpy as np  # type: ignore
@@ -7,7 +8,11 @@ import tkinter as tk
 from tkinter import Label
 
 # تحميل النموذج المدرب
-model = load_model('asl_model_improved.h5')
+MODEL_PATH = 'asl_model_improved.h5'
+if not os.path.exists(MODEL_PATH):
+    print(f"Error: {MODEL_PATH} not found. Run this script from the repo folder.")
+    sys.exit(1)
+model = load_model(MODEL_PATH)
 # إعداد Mediapipe لاكتشاف معالم اليد
 mp_hands = mp.solutions.hands
 hands = mp_hands.Hands()
