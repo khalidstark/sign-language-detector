@@ -119,11 +119,17 @@ while True:
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
 
-    # تحديث نافذة Tkinter
-    window.update()
+    # تحديث نافذة Tkinter (الخروج إذا أغلق المستخدم النافذة)
+    try:
+        window.update()
+    except tk.TclError:
+        break
 
 # تحرير الكاميرا وإغلاق جميع النوافذ المفتوحة
 cap.release()
 cv2.destroyAllWindows()
 hands.close()
-window.destroy()
+try:
+    window.destroy()
+except tk.TclError:
+    pass  # the window was already closed by the user
