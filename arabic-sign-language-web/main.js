@@ -263,8 +263,12 @@ function onResults(results) {
   const canvasCtx = canvasElement.getContext('2d');
 
   // Set canvas size to match video
-  canvasElement.width = videoElement.videoWidth;
-  canvasElement.height = videoElement.videoHeight;
+  // (assigning width/height resets the canvas, so only do it when the size changed)
+  if (canvasElement.width !== videoElement.videoWidth ||
+      canvasElement.height !== videoElement.videoHeight) {
+    canvasElement.width = videoElement.videoWidth;
+    canvasElement.height = videoElement.videoHeight;
+  }
 
   // Clear canvas
   canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
