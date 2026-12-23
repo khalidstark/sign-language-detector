@@ -81,10 +81,8 @@ while True:
     if detection_result.hand_landmarks:
         hand_landmarks = detection_result.hand_landmarks[0]
 
-        # Extract landmarks - same as original code
-        landmarks = []
-        for landmark in hand_landmarks:
-            landmarks.append([landmark.x, landmark.y, landmark.z])
+        # Extract x, y, z of each landmark
+        landmarks = [[landmark.x, landmark.y, landmark.z] for landmark in hand_landmarks]
 
         # Flatten and reshape for prediction
         landmarks_flat = np.array(landmarks).flatten().reshape(1, -1)
