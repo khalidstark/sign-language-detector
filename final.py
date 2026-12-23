@@ -62,7 +62,7 @@ def get_predicted_letter(frame):
     hand_landmarks, bbox = extract_hand_landmarks(frame)
     if hand_landmarks is not None:
         landmarks = np.array(hand_landmarks).flatten().reshape(1, -1)
-        pred = model.predict(landmarks)
+        pred = model.predict(landmarks, verbose=0)
         
         # حساب أعلى وأقل احتمال
         max_pred = np.max(pred)
