@@ -50,10 +50,10 @@ def extract_hand_landmarks(frame):
                 landmarks.append([landmark.x, landmark.y, landmark.z])
             # استخراج حدود اليد لرسم مستطيل حولها
             h, w, _ = frame.shape
-            xmin = int(min([landmark.x for landmark in hand_landmarks.landmark]) * w)
-            ymin = int(min([landmark.y for landmark in hand_landmarks.landmark]) * h)
-            xmax = int(max([landmark.x for landmark in hand_landmarks.landmark]) * w)
-            ymax = int(max([landmark.y for landmark in hand_landmarks.landmark]) * h)
+            xs = [landmark.x for landmark in hand_landmarks.landmark]
+            ys = [landmark.y for landmark in hand_landmarks.landmark]
+            xmin, xmax = int(min(xs) * w), int(max(xs) * w)
+            ymin, ymax = int(min(ys) * h), int(max(ys) * h)
             return landmarks, (xmin, ymin, xmax, ymax)
     return None, None
 
